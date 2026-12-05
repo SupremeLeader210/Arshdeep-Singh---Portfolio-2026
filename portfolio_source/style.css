@@ -1059,3 +1059,14 @@ footer.dk .foot {
 #rs .lx:hover{background:var(--sun);color:#14141a}
 #rs .rsd{z-index:4}
 @media (max-width:1100px){#rs .rsd{top:auto;bottom:18px;right:auto;left:50%;transform:translateX(-50%)}}
+
+img[data-z]{cursor:zoom-in}
+.mas button{cursor:zoom-in}
+
+.jr{display:flex;gap:18px;margin:0 auto 18px;max-width:calc(560px * var(--s))}
+.jr button{display:block;min-width:0;padding:0;border:0;background:none;border-radius:18px;overflow:hidden;cursor:zoom-in}
+.jr img{display:block;width:100%;height:auto;transition:transform .3s}
+.jr button:hover img{transform:scale(1.04)}
+@media (max-width:640px){.jr{gap:10px;margin-bottom:10px}.jr button{border-radius:12px}}
+.jrs{margin-bottom:44px}
+#g2 .jr{max-width:1120px}

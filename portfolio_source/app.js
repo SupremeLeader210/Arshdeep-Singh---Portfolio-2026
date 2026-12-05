@@ -13,13 +13,10 @@
     ["Geese", "White geese by the water under a tree, with lens flare on the left", "Out and about", "assets/ph-05.jpg", 1.333],
     ["CN Tower, looking up", "The CN Tower against a cloudy blue sky", "Out and about", "assets/ph-06.jpg", 0.75],
     ["CN Tower through the beams", "The CN Tower framed between two pale steel beams", "Out and about", "assets/ph-07.jpg", 0.667],
-    ["Window light", "A portrait in warm orange window light in a kitchen", "Out and about", "assets/ph-08.jpg", 0.75],
-    ["5 Senses", "Close-up portrait of a woman with her hand in her hair", "5 Senses", "assets/img-12.jpg", 1.2],
-    ["Sight", "An eye peeking through green maple leaves", "5 Senses", "assets/img-13.jpg", 0.709],
-    ["Touch", "A woman looking sideways as a hand touches her hair", "5 Senses", "assets/img-14.jpg", 1.255],
-    ["Taste", "A woman applying lip gloss while holding a phone", "5 Senses", "assets/img-15.jpg", 0.975],
-    ["Hearing", "A woman holding a phone to her ear", "5 Senses", "assets/img-16.jpg", 0.705],
-    ["Smell", "A hand spraying perfume onto a wrist", "5 Senses", "assets/img-17.jpg", 0.71],
+    ["Window light", "A portrait in warm orange window light in a kitchen", "Portraits", "assets/ph-08.jpg", 0.75],
+    ["Close-up", "Close-up portrait of a woman with her hand in her hair", "Portraits", "assets/img-12.jpg", 0.833],
+    ["Through the leaves", "An eye peeking through green maple leaves", "Portraits", "assets/img-13.jpg", 1.41],
+    ["On the bike", "A young man in a red shirt with a black backpack, turned toward the camera on a parked motorcycle on a rainy street", "Portraits", "assets/ph-09.jpg", 0.8],
   ];
   var PR = [
     ["Dairy Drop", "UI case study", "247478907/Dairy-Drop-UI-Case-Study"],
@@ -39,7 +36,7 @@
     booklet: ["assets/img-20.jpg", "Booklet spread titled About This Track", 1600, 823],
     poster: ["assets/img-21.jpg", "Folded poster with collage artwork and the title Lose Yourself", 1600, 823],
     art: ["assets/img-22.jpg", "Collage artwork of classical figures with trumpets", 1080, 1080],
-    thanks: ["assets/img-23.jpg", "Thanks for watching closing banner", 1600, 343],
+    thanks: ["assets/img-23.jpg", "Thanks for watching closing card", 1080, 1080],
     card: ["assets/img-24.jpg", "Lose Yourself CD cover", 1000, 1000],
   };
   var WP = {
@@ -221,25 +218,73 @@
   $("#i-wp").src = WP[3][0];
   $("#i-ly").src = LY.card[0];
   $("#i-ph").src = IM[1][3];
-  $("#g3").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(ph).join("");
-    $("#g2").innerHTML = [8, 9, 10, 11, 12, 13].map(ph).join("");
+  function row(g) {
+    var sum = 0;
+    g.forEach(function (i) {
+      sum += IM[i][4];
+    });
+    return (
+      '<div class="jr" style="--s:' +
+      sum.toFixed(3) +
+      '">' +
+      g
+        .map(function (i) {
+          return (
+            '<button type="button" data-i="' +
+            i +
+            '" style="flex:' +
+            IM[i][4] +
+            ' 1 0" aria-label="Open ' +
+            IM[i][0] +
+            '"><img decoding="async" loading="lazy" src="' +
+            IM[i][3] +
+            '" alt="' +
+            IM[i][1] +
+            '"></button>'
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+  // Each inner list is one row of photos. Numbers are positions in IM above. Edit to rearrange.
+  $("#g3").innerHTML = [[0, 1], [2, 3, 4], [5, 6]].map(row).join("");
+  $("#g2").innerHTML = [[10, 8], [7, 9]].map(row).join("");
   var lb = $("#lb"),
     li = lb.querySelector("img"),
     lt = lb.querySelector("p"),
-    cur = 0;
+    cur = 0,
+    list = [];
   function show(i) {
-    cur = (i + IM.length) % IM.length;
-    li.src = IM[cur][3];
-    li.alt = IM[cur][1];
-    lt.textContent = IM[cur][0] + " · " + IM[cur][2];
+    cur = (i + list.length) % list.length;
+    li.src = list[cur].src;
+    li.alt = list[cur].alt;
+    lt.textContent = list[cur].cap;
+  }
+  function zoomables(view) {
+    return Array.prototype.filter.call(view.querySelectorAll("img"), function (x) {
+      return !x.closest("a") && !x.closest(".back");
+    });
+  }
+  function capOf(x, view) {
+    var b = x.closest("button[data-i]");
+    if (b) return IM[+b.dataset.i][0] + " · " + IM[+b.dataset.i][2];
+    return x.alt || "";
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest(".mas button");
-    if (b) {
-      show(+b.dataset.i);
-      if (lb.showModal) lb.showModal();
-      else lb.setAttribute("open", "");
-    }
+    var t = e.target.closest("img");
+    if (!t || t.closest("dialog")) return;
+    var view = t.closest('[id^="v-"]');
+    if (!view || V.indexOf(view.id.slice(2)) < 0) return;
+    var imgs = zoomables(view);
+    var at = imgs.indexOf(t);
+    if (at < 0) return;
+    list = imgs.map(function (x) {
+      return { src: x.currentSrc || x.src, alt: x.alt, cap: capOf(x, view) };
+    });
+    show(at);
+    if (lb.showModal) lb.showModal();
+    else lb.setAttribute("open", "");
   });
   lb.querySelector(".lx").onclick = function () {
     lb.close();
@@ -253,8 +298,23 @@
   lb.addEventListener("click", function (e) {
     if (e.target === lb) lb.close();
   });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.open) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      show(cur - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      show(cur + 1);
+    }
+  });
   var V = ["root-returns", "dairy-drop", "demo-reel", "photography", "wazir-patar", "lose-yourself", "logos"],
     P = ["home", "work", "about", "contact"].concat(V);
+  P.forEach(function (v) {
+    if (V.indexOf(v) > -1) zoomables($("#v-" + v)).forEach(function (x) {
+      x.setAttribute("data-z", "");
+    });
+  });
   function route() {
     var h = (location.hash || "").replace(/^#\/?/, "") || "home";
     if (P.indexOf(h) < 0) h = "home";
