@@ -615,6 +615,33 @@ dialog button:hover {
   background: var(--sun);
   color: #14141a;
 }
+#rs {
+  width: min(94vw, calc((100vh - 150px) * 0.7727));
+  max-height: 94vh;
+  overflow: auto;
+  border-radius: 10px;
+}
+#rs .rsb {
+  position: relative;
+}
+#rs img {
+  max-width: 100%;
+  max-height: none;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.rsd {
+  display: block;
+  width: max-content;
+  margin: 14px auto 6px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #14141a;
+  font-weight: 600;
+  text-decoration: none;
+}
 .lx {
   top: 16px;
   right: 16px;
@@ -829,6 +856,7 @@ footer.dk .foot {
   line-height: 0.9;
   font-weight: 800;
   letter-spacing: -0.06em;
+  padding-bottom: 0.22em;
 }
 .hero .rl {
   font-size: clamp(1.3rem, 2.6vw, 2rem);
@@ -1016,3 +1044,18 @@ footer.dk .foot {
 .hero {
   min-height: calc(100vh - 0px);
 }
+
+.vid{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:20px}
+.csr .vid{margin:0 0 24px}
+#reel .vid{box-shadow:12px 12px 0 var(--sun),0 24px 40px rgba(0,0,0,.2)}
+
+.card.wide.logos figure{aspect-ratio:21/9}
+@media (max-width:860px){.card.wide.logos figure{aspect-ratio:21/9}}
+
+#rs{width:min(96vw,1000px);max-height:96vh;margin:2vh auto;overflow:auto;border-radius:12px}
+.rsd{position:fixed;top:16px;right:72px;margin:0;display:block;z-index:3}
+@media (max-width:640px){.rsd{right:68px;padding:10px 16px;font-size:14px}}
+#rs .lx{z-index:4;background:#14141a;color:#fff}
+#rs .lx:hover{background:var(--sun);color:#14141a}
+#rs .rsd{z-index:4}
+@media (max-width:1100px){#rs .rsd{top:auto;bottom:18px;right:auto;left:50%;transform:translateX(-50%)}}

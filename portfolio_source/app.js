@@ -6,13 +6,14 @@
       return [].slice.call(document.querySelectorAll(s));
     };
   var IM = [
-    ["Flowers from my garden", "Pink flower in bloom, shot close up in a garden", "Flowers from my garden", "assets/img-05.jpg", 0.667],
-    ["Yellow Dahlia", "Yellow dahlia in sharp focus against a dark teal blur", "Flowers from my garden", "assets/img-06.jpg", 0.665],
-    ["Red Rose", "Dried red rose on a branch with green leaves", "Flowers from my garden", "assets/img-07.jpg", 0.667],
-    ["Rose of Sharon", "Purple Rose of Sharon blossom among green leaves", "Flowers from my garden", "assets/img-08.jpg", 0.667],
-    ["Zinnia Elegans", "White and pink zinnia with an orange center", "Flowers from my garden", "assets/img-09.jpg", 0.667],
-    ["Hibiscus", "White hibiscus flower with a dried bloom beside it", "Flowers from my garden", "assets/img-10.jpg", 0.667],
-    ["Giant Salmon Rose", "Round pink flower seen from above on a green background", "Flowers from my garden", "assets/img-11.jpg", 0.667],
+    ["Sleeping on the wall", "A man asleep on a stone wall in front of orange flowering trees", "Out and about", "assets/ph-01.jpg", 1.25],
+    ["Dried sunflower", "A drooping, dried sunflower among dark green leaves", "Out and about", "assets/ph-02.jpg", 1],
+    ["Locomotive 5830", "An orange and blue locomotive at a station platform", "Out and about", "assets/ph-03.jpg", 0.75],
+    ["Glasses on the fence", "A pair of glasses in a zip bag pinned to a wooden fence", "Out and about", "assets/ph-04.jpg", 1.333],
+    ["Geese", "White geese by the water under a tree, with lens flare on the left", "Out and about", "assets/ph-05.jpg", 1.333],
+    ["CN Tower, looking up", "The CN Tower against a cloudy blue sky", "Out and about", "assets/ph-06.jpg", 0.75],
+    ["CN Tower through the beams", "The CN Tower framed between two pale steel beams", "Out and about", "assets/ph-07.jpg", 0.667],
+    ["Window light", "A portrait in warm orange window light in a kitchen", "Out and about", "assets/ph-08.jpg", 0.75],
     ["5 Senses", "Close-up portrait of a woman with her hand in her hair", "5 Senses", "assets/img-12.jpg", 1.2],
     ["Sight", "An eye peeking through green maple leaves", "5 Senses", "assets/img-13.jpg", 0.709],
     ["Touch", "A woman looking sideways as a hand touches her hair", "5 Senses", "assets/img-14.jpg", 1.255],
@@ -220,8 +221,8 @@
   $("#i-wp").src = WP[3][0];
   $("#i-ly").src = LY.card[0];
   $("#i-ph").src = IM[1][3];
-  $("#g1").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(ph).join("");
-  $("#g2").innerHTML = [7, 8, 9, 10, 11, 12].map(ph).join("");
+  $("#g3").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(ph).join("");
+    $("#g2").innerHTML = [8, 9, 10, 11, 12, 13].map(ph).join("");
   var lb = $("#lb"),
     li = lb.querySelector("img"),
     lt = lb.querySelector("p"),
@@ -252,7 +253,7 @@
   lb.addEventListener("click", function (e) {
     if (e.target === lb) lb.close();
   });
-  var V = ["lose-yourself", "wazir-patar", "dairy-drop", "healthy-eating", "photography"],
+  var V = ["root-returns", "dairy-drop", "demo-reel", "photography", "wazir-patar", "lose-yourself", "logos"],
     P = ["home", "work", "about", "contact"].concat(V);
   function route() {
     var h = (location.hash || "").replace(/^#\/?/, "") || "home";
@@ -271,6 +272,9 @@
         : h.replace(/-/g, " ").replace(/\b\w/g, function (c) {
             return c.toUpperCase();
           }) + " – Arshdeep Singh";
+    $$("video").forEach(function (v) {
+      v.pause();
+    });
     window.scrollTo(0, 0);
     if (window.__sy) window.__sy(0);
   }
@@ -286,9 +290,7 @@
       run = false;
     function prog() {
       if (fan) {
-        var r = fan.getBoundingClientRect(),
-          h = innerHeight,
-          p = Math.max(0, Math.min(1, (h - r.top) / (h + r.height * 0.2)));
+        var p = Math.max(0, Math.min(1, (window.pageYOffset || 0) / (innerHeight * 0.3)));
         fan.style.setProperty("--p", p.toFixed(3));
       }
     }
@@ -362,16 +364,19 @@
     prog();
   })();
 
-  function dl() {
-    var a = document.createElement("a");
-    a.href = "assets/Arshdeep_Singh_Resume.pdf";
-    a.download = "Arshdeep_Singh_Resume.pdf";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+  var rs = $("#rs");
+  function openResume() {
+    if (rs.showModal) rs.showModal();
+    else rs.setAttribute("open", "");
   }
+  rs.querySelector(".lx").onclick = function () {
+    rs.close();
+  };
+  rs.addEventListener("click", function (e) {
+    if (e.target === rs) rs.close();
+  });
   $$("[data-resume]").forEach(function (x) {
-    x.addEventListener("click", dl);
+    x.addEventListener("click", openResume);
   });
   $("#copy").onclick = function () {
     var t = $("#toast"),

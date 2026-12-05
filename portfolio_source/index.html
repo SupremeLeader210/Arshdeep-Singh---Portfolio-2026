@@ -6,11 +6,12 @@
     <title>Arshdeep Singh – Graphic Designer / Video Editor</title>
     <meta
       name="description"
-      content="Portfolio of Arshdeep Singh, an Interactive Media Design student at Seneca College: graphic design, editorial, UI/UX and photography."/>
+      content="Portfolio of Arshdeep Singh, an Interactive Media Design student at Seneca College: graphic design, editorial, UI/UX and photography."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=6" />
   </head>
   <body>
     <header class="bar">
@@ -29,7 +30,7 @@
             <p class="rl">Graphic designer / video editor</p>
             <p class="pi">I design for print and screen, and shoot photo and video.</p>
             <div class="btns">
-              <a class="btn p" href="#/work">See my work</a><button class="btn" type="button" data-resume>Download resume</button>
+              <a class="btn p" href="#/work">See my work</a><button class="btn" type="button" data-resume>View resume</button>
             </div>
           </div>
           <div class="fan" id="fan" aria-label="Selected projects">
@@ -50,6 +51,20 @@
                   stroke-linejoin="round"
                 /></svg></span
             ><img src="assets/img-02.jpg" alt="Arshdeep Singh" />
+          </div>
+        </section>
+        <section class="sc" id="reel">
+          <div class="wrap">
+            <div class="sh">
+              <div>
+                <h2>Demo reel</h2>
+                <span class="bx"></span>
+              </div>
+              <p>Fifty seconds of my editing.</p>
+            </div>
+            <video class="vid" controls playsinline preload="none" poster="assets/demo-reel-poster.jpg">
+              <source src="assets/demo-reel.mp4" type="video/mp4" />
+            </video>
           </div>
         </section>
         <section class="sc dk" id="services">
@@ -84,7 +99,7 @@
               </div>
               <div>
                 <b><i style="background: #ed654a"></i>Photography</b>
-                <p>Flower and portrait series, shot and edited by me.</p>
+                <p>Street and portrait series, shot and edited by me.</p>
               </div>
             </div>
           </div>
@@ -112,9 +127,16 @@
                 <h2>Selected work</h2>
                 <span class="bx"></span>
               </div>
-              <p>Print, editorial, UI/UX and photography. Each project opens with my role and the full story.</p>
+              <p>Branding, UI/UX, editorial, video and photography. Each project opens with my role and the full story.</p>
             </div>
             <div class="cards">
+              <a class="card" href="#/root-returns"
+                ><figure><img src="assets/rr-card.jpg" alt="Root &amp; Returns logo, a tree with gold leaves and cream roots on green" /></figure>
+                <div class="pt"><b>Root &amp; Returns</b><span>Brand identity</span></div>
+                <div class="rr">My role: logo design and brand guidelines</div>
+                <p>A logo and brand system for an agriculture investment company, built from three ideas: roots, leaves and a circle.</p>
+                <span class="go">View project</span></a
+              >
               <a class="card" href="#/dairy-drop"
                 ><figure><img id="i-dd" alt="Dairy Drop app case study cover" /></figure>
                 <div class="pt"><b>Dairy Drop</b><span>UI/UX case study</span></div>
@@ -124,6 +146,20 @@
                   commitment anxiety and make recurring orders simple to manage.
                 </p>
                 <span class="go">View case study</span></a
+              >
+              <a class="card" href="#/demo-reel"
+                ><figure><img src="assets/demo-reel-poster.jpg" alt="Still from the demo reel" /></figure>
+                <div class="pt"><b>Demo reel</b><span>Video editing</span></div>
+                <div class="rr">My role: editor</div>
+                <p>Fifty seconds of cuts, pacing and on-screen text.</p>
+                <span class="go">Watch the reel</span></a
+              >
+              <a class="card" href="#/photography"
+                ><figure><img id="i-ph" alt="Dried sunflower photograph" /></figure>
+                <div class="pt"><b>Photography</b><span>Two series</span></div>
+                <div class="rr">My role: photographer and editor</div>
+                <p>Street moments and 5 Senses, a portrait series, both shot and edited by me.</p>
+                <span class="go">View photos</span></a
               >
               <a class="card" href="#/wazir-patar"
                 ><figure><img id="i-wp" alt="Wazir Patar magazine cover mockup" /></figure>
@@ -144,19 +180,12 @@
                   textures.
                 </p>
                 <span class="go">View case study</span></a
-              >
-              <a class="card" href="#/photography"
-                ><figure><img id="i-ph" alt="Yellow dahlia photograph" /></figure>
-                <div class="pt"><b>Photography</b><span>Two series</span></div>
-                <div class="rr">My role: photographer and editor</div>
-                <p>Flowers from my garden and 5 Senses, a portrait series, both shot and edited by me.</p>
-                <span class="go">View photos</span></a
-              ><a class="card wide" href="#/healthy-eating"
-                ><figure><img src="assets/img-03.jpg" alt="Healthy Eating landing page design" /></figure>
-                <div class="pt"><b>Healthy Eating</b><span>Web design</span></div>
-                <div class="rr">My role: web page design, layout, typography and UI</div>
-                <p>A full landing page for a healthy food delivery brand, from a bold hero and offers to menu, reviews, blog and footer.</p>
-                <span class="go">View design</span></a
+              ><a class="card wide logos" href="#/logos"
+                ><figure><img src="assets/logos-cover.jpg" alt="Logos for AMR Stocks, Sky's Vintage Café and Awesome" /></figure>
+                <div class="pt"><b>Logos</b><span>Brand marks</span></div>
+                <div class="rr">My role: designer</div>
+                <p>Logo and mark designs for AMR Stocks, Sky’s Vintage Café and Awesome, each shown in use.</p>
+                <span class="go">View logos</span></a
               >
             </div>
             <p class="more">
@@ -184,7 +213,7 @@
                   video, so a project can stay with one person from idea to launch.
                 </p>
                 <div class="btns">
-                  <button class="btn p" type="button" data-resume>Download resume (PDF)</button
+                  <button class="btn p" type="button" data-resume>View resume</button
                   ><a class="btn" href="https://www.linkedin.com/in/arshdeep-singh-5a3391307/" target="_blank" rel="noopener">LinkedIn</a>
                 </div>
               </div>
@@ -267,7 +296,7 @@
             <div class="btns">
               <a class="btn" href="https://www.linkedin.com/in/arshdeep-singh-5a3391307/" target="_blank" rel="noopener">LinkedIn</a
               ><a class="btn" href="https://www.behance.net/arshdeesidhu" target="_blank" rel="noopener">Behance</a
-              ><button class="btn p" type="button" data-resume>Download resume (PDF)</button
+              ><button class="btn p" type="button" data-resume>View resume</button
               ><button class="btn" type="button" id="copy">Copy email</button>
             </div>
           </div>
@@ -399,35 +428,120 @@
           </div>
         </div>
       </div>
-      <div id="v-healthy-eating" hidden>
+      <div id="v-root-returns" hidden>
         <div class="wrap">
           <a class="back" href="#/work">← Back to work</a>
           <div class="cs-h">
-            <div class="k">Web design · Landing page</div>
-            <h1>Healthy Eating</h1>
+            <div class="k">Brand identity · Logo and guidelines</div>
+            <h1>Root &amp; Returns</h1>
             <span class="bx"></span>
           </div>
           <p class="lyd">
-            A landing page design for a healthy food delivery brand. It opens with a large serif headline and a salad hero with delivery and
-            pickup details, then moves through offers, a filterable menu, customer reviews and a 4.8 rating, blog and recipe cards, an
-            Instagram gallery and a full footer.
+            Root &amp; Returns is a brand identity for an agriculture investment company. The logo joins three ideas in one mark: roots for
+            stability and the tie to the land, a gold canopy of leaves for growth and returns, and a circle for money and crops that keep
+            moving through the seasons. The palette is a deep green, a gold accent and a soft cream, set in Avenir Next and Montserrat.
           </p>
           <dl class="mstrip">
             <div>
               <dt>Project</dt>
-              <dd>Healthy food landing page</dd>
+              <dd>Brand identity and guidelines</dd>
             </div>
             <div>
               <dt>My role</dt>
-              <dd>Web page design, layout, typography and UI</dd>
+              <dd>Logo design and brand guidelines</dd>
             </div>
             <div>
-              <dt>Format</dt>
-              <dd>Desktop page, full length</dd>
+              <dt>Colour</dt>
+              <dd>Green #1B5E20, gold #FFBD17, black #1B1B1B, cream #FFFFCB</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>Avenir Next and Montserrat</dd>
             </div>
           </dl>
           <div class="csr">
-            <img class="lyi" src="assets/img-04.jpg" alt="Full Healthy Eating landing page design" loading="lazy" decoding="async" />
+            <img class="lyi" src="assets/rr-1.jpg" width="1600" height="900" alt="Root &amp; Returns title board: the tree logo and tagline on green" />
+            <img class="lyi" loading="lazy" src="assets/rr-2.jpg" width="1600" height="900" alt="Three ideas in one mark: roots, leaf and circle" />
+            <img class="lyi" loading="lazy" src="assets/rr-3.jpg" width="1600" height="900" alt="Logo system: primary logo, reversed on green, icon and one colour on gold" />
+            <img class="lyi" loading="lazy" src="assets/rr-4.jpg" width="1600" height="900" alt="Colour palette and typography" />
+            <img class="lyi" loading="lazy" src="assets/rr-5.jpg" width="1600" height="900" alt="The mark on business cards, a seed packet, a tag, a sticker and an app icon" />
+            <p class="cap">The applications on the last board are mockups to show the logo in use.</p>
+            <div class="btns">
+              <a class="btn p" href="https://www.behance.net/gallery/224441579/Roots-and-Returns" target="_blank" rel="noopener"
+                >View on Behance</a
+              ><a class="btn" href="#/work">Back to work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="v-demo-reel" hidden>
+        <div class="wrap">
+          <a class="back" href="#/work">← Back to work</a>
+          <div class="cs-h">
+            <div class="k">Video · Editing</div>
+            <h1>Demo reel</h1>
+            <span class="bx"></span>
+          </div>
+          <p class="lyd">A 50-second reel of my video editing: cuts, pacing and on-screen text, put together from my own footage.</p>
+          <dl class="mstrip">
+            <div>
+              <dt>Project</dt>
+              <dd>Demo reel</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Editor</dd>
+            </div>
+            <div>
+              <dt>Length</dt>
+              <dd>0:50</dd>
+            </div>
+          </dl>
+          <div class="csr">
+            <video class="vid" controls playsinline preload="none" poster="assets/demo-reel-poster.jpg">
+              <source src="assets/demo-reel.mp4" type="video/mp4" />
+            </video>
+            <div class="btns"><a class="btn" href="#/work">Back to work</a></div>
+          </div>
+        </div>
+      </div>
+      <div id="v-logos" hidden>
+        <div class="wrap">
+          <a class="back" href="#/work">← Back to work</a>
+          <div class="cs-h">
+            <div class="k">Logo design · Brand marks</div>
+            <h1>Logos</h1>
+            <span class="bx"></span>
+          </div>
+          <p class="lyd">Logo and mark designs for AMR Stocks, Sky’s Vintage Café and Awesome, each shown in use.</p>
+          <dl class="mstrip">
+            <div>
+              <dt>Project</dt>
+              <dd>Logos and brand marks</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Designer</dd>
+            </div>
+            <div>
+              <dt>Includes</dt>
+              <dd>AMR Stocks, Sky’s Vintage Café, Awesome</dd>
+            </div>
+          </dl>
+          <div class="csr">
+            <h2>AMR Stocks</h2>
+            <p>A bull’s head set between the letters A and R, with the tagline “Take a bull ride”, shown on a business card.</p>
+            <img class="lyi" src="assets/amr-logo.jpg" width="1400" height="721" alt="AMR Stocks Pvt. Ltd. logo with a bull between the letters A and R and the tagline Take a bull ride" />
+            <img class="lyi" loading="lazy" src="assets/amr-card.jpg" width="1400" height="1050" alt="AMR Stocks logo on a stack of white business cards" />
+            <h2>Awesome</h2>
+            <p>A bubbly white wordmark with googly eyes on blue, for a clothing brand. It is at the logo stage, shown here on a tote, sticker, label and hang tag.</p>
+            <img class="lyi" loading="lazy" src="assets/awesome.jpg" width="1400" height="876" alt="Awesome logo: white bubble lettering with eyes on a blue background" />
+            <img class="lyi" loading="lazy" src="assets/awesome-use.jpg" width="1600" height="900" alt="Awesome logo on a blue tote bag, round sticker, woven label and hang tag" />
+            <h2>Sky’s Vintage Café</h2>
+            <p>A blue bird on a branch inside an oval frame beside a serif wordmark, for an Italian eatery, shown on a shop sign, menu, coaster, cup and bag.</p>
+            <img class="lyi" loading="lazy" src="assets/skys.jpg" width="1400" height="788" alt="Sky's Vintage Café, Italian Eatery logo on a cream background" />
+            <img class="lyi" loading="lazy" src="assets/skys-use.jpg" width="1600" height="900" alt="Sky's Vintage Café logo on a shop sign, menu, coaster, paper cup and bag" />
+            <p class="cap">The applications for Awesome and Sky’s Vintage Café are mockups to show the logos in use.</p>
             <div class="btns"><a class="btn" href="#/work">Back to work</a></div>
           </div>
         </div>
@@ -440,11 +554,11 @@
             <h1>Photography</h1>
             <span class="bx"></span>
           </div>
-          <p class="lyd">Flowers from my garden and 5 Senses, a portrait series. Both were shot and edited by me.</p>
+          <p class="lyd">Street and found moments, and 5 Senses, a portrait series. Both shot and edited by me.</p>
           <dl class="mstrip">
             <div>
               <dt>Project</dt>
-              <dd>Flowers from my garden and 5 Senses</dd>
+              <dd>Out and about and 5 Senses</dd>
             </div>
             <div>
               <dt>My role</dt>
@@ -452,8 +566,8 @@
             </div>
           </dl>
           <div class="csr">
-            <h3>Flowers from my garden</h3>
-            <div class="mas" id="g1"></div>
+            <h3>Out and about</h3>
+            <div class="mas" id="g3"></div>
             <h3>5 Senses</h3>
             <div class="mas" id="g2"></div>
             <div class="btns"><a class="btn" href="#/work">Back to work</a></div>
@@ -473,7 +587,12 @@
       <p></p>
       <button class="ln" aria-label="Next">›</button>
     </dialog>
+    <dialog id="rs" aria-label="Resume">
+      <button class="lx" type="button" aria-label="Close resume">×</button>
+      <div class="rsb"><img src="assets/resume.jpg" width="1632" height="2112" alt="Arshdeep Singh resume: graphic designer and video editor. Experience at Pristine Printing and qSarthi, skills, selected work, education." />
+      <a class="rsd" href="assets/Arshdeep_Singh_Resume.pdf" download="Arshdeep_Singh_Resume.pdf">Download PDF</a></div>
+    </dialog>
     <div id="toast" role="status"></div>
-    <script src="app.js"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>
